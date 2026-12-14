@@ -16,7 +16,7 @@ Resume protocol after a context reset: read this file top to bottom, then
 - [x] B4 upstream PR to qnx/codelabs — https://github.com/qnx/codelabs/pull/158 (fork Adhiraj36/codelabs, branch qnx8-self-healing-ipc)
 - [ ] B5 Module 6 pickup (check every ~45 min; ship without it at 06:30)
 - [x] B6 FIELD_NOTES.md — 053cf9d + A3 control result folded into note 1 (23:45)
-- [x] B7 FaultLab mcp/ (feat/mcp): MCP server, SKILL.md, mock tests, TESTING.md — origin/feat/mcp @25c7bc9, TESTED ON MOCK ONLY
+- [x] B7 FaultLab mcp/ (feat/mcp): MCP server, SKILL.md, mock tests, TESTING.md — origin/feat/mcp @0aeb70b (rebased on v2 3160d16), 25/25 on mock, TESTED ON MOCK ONLY
 - [ ] B8 DEVPOST.md + VIDEO_SCRIPT.md (local, NOT committed)
 
 ## Log (IST)
@@ -88,3 +88,9 @@ Resume protocol after a context reset: read this file top to bottom, then
   => only "REPLY-blocked on a READY server starved by a hog" is not released. FIELD_NOTES note 1
   rewritten with a 5-row control table + links to FaultLab v2 evidence (all 200). README Module 5's
   D text is A's to update (A4), per agreement.
+- 23:55 — B7 follow-up verified: feat/mcp rebased onto origin/v2 (3160d16), 7 mcp/-only commits
+  (63ff0d3..0aeb70b), force-pushed to feat/mcp only (main/v2 untouched). 25/25 unittest OK (re-run by me).
+  Mock now replays A1–A3 recordings; tools match v2's real syntax; new server_monitor tool; SKILL.md
+  worked example quotes only recorded output (spot-checked pids/ms against docs/evidence on v2).
+  Still untested: live agent, sporadic hog, hostage plain/fixed (wire only), DEADLOCK/LONG_BLOCK,
+  run_smoke vs v2 smoke_test.py, skill end to end. Watcher restarted (25 min).
