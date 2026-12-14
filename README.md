@@ -1,5 +1,13 @@
 # Building & Chaos-Testing Self-Healing IPC Pipelines on QNX 8.0 (with HAM & Priority Inheritance)
 
+| | |
+|---|---|
+| **Codelab** | *hosted version: link added when it is published* |
+| **Time** | about 2 h with the SDP already installed; up to 3.5 h the first time (most of it the 3.6 GB SDP download) |
+| **Level** | intermediate: you know C and a Unix shell; no QNX experience needed |
+| **You'll build** | a 50 Hz real-time sensor → controller → actuator pipeline on QNX 8.0 in QEMU that QNX HAM restarts in ~12 ms when it crashes, plus a chaos tool that proves priority inheritance by breaking it |
+| **Companion project** | [FaultLab](https://github.com/Adhiraj36/faultlab): the same techniques as a fault-injection dashboard and CI gate |
+
 In this codelab you build a small real-time control pipeline on QNX 8.0: a **sensor**, a **controller** and an **actuator** that talk through QNX native message passing. Then you try to break it. You will kill the controller, freeze it, flood it with messages and starve it of CPU, and measure what each fault does to the sensor's deadlines.
 
 Along the way you'll use the parts of QNX that make this work: synchronous `MsgSend`/`MsgReceive`/`MsgReply`, the `name_attach` name service, kernel timeouts (`TimerTimeout`), the High Availability Manager (HAM), and priority inheritance. You'll also hit two real pitfalls we ran into while building this and see exactly how to avoid them.
@@ -79,7 +87,7 @@ The settings are environment variables, and all of them are optional:
 **Quick start**, if you already have a QNX 8.0 ARM64 VM answering ssh on port 2222:
 
 ```bash
-git clone <this repo> && cd qnx8-self-healing-ipc-codelab
+git clone https://github.com/Adhiraj36/qnx8-self-healing-ipc-codelab.git && cd qnx8-self-healing-ipc-codelab
 source ~/qnx800/qnxsdp-env.sh && ./verify-all.sh      # Linux: SDP installed natively
 QNX_DOCKER=qnx-sdp ./verify-all.sh                     # macOS: SDP in a container (Module 1)
 ```
@@ -194,7 +202,11 @@ From now on, set `QNX_DOCKER=qnx-sdp` when you run a `verify.sh`, so it builds i
 
 ### 1.2 Build the VM image
 
-`mkqnximage` assembles a bootable QNX system from the SDP. Make an ssh key first; the image will trust it for `root`.
+`mkqnximage` assembles a bootable QNX system from the SDP. Clone this repository into your home folder, and make an ssh key; the image will trust it for `root`.
+
+```bash
+cd ~ && git clone https://github.com/Adhiraj36/qnx8-self-healing-ipc-codelab.git
+```
 
 **Linux / WSL2:**
 
@@ -204,7 +216,8 @@ source ~/qnx800/qnxsdp-env.sh
 mkdir -p ~/codelab-vm && cd ~/codelab-vm
 mkqnximage --noprompt --type=qemu --arch=aarch64le --hostname=codelab \
            --ssh-ident=$HOME/.ssh/qnx_codelab.pub --data-size=256 --build
-mkdir -p <repo>/vm/output && cp output/ifs.bin output/disk-qemu <repo>/vm/output/
+mkdir -p ~/qnx8-self-healing-ipc-codelab/vm/output
+cp output/ifs.bin output/disk-qemu ~/qnx8-self-healing-ipc-codelab/vm/output/
 ```
 
 **macOS** (the key lives on the Mac; the image is built in the container):
@@ -216,7 +229,7 @@ docker exec qnx-sdp bash -c 'source ~/qnx800/qnxsdp-env.sh >/dev/null
     mkdir -p ~/codelab-vm && cd ~/codelab-vm
     mkqnximage --noprompt --type=qemu --arch=aarch64le --hostname=codelab \
                --ssh-ident=$HOME/qnx_codelab.pub --data-size=256 --build'
-cd qnx8-self-healing-ipc-codelab && mkdir -p vm/output
+cd ~/qnx8-self-healing-ipc-codelab && mkdir -p vm/output
 docker cp qnx-sdp:/root/codelab-vm/output/ifs.bin   vm/output/
 docker cp qnx-sdp:/root/codelab-vm/output/disk-qemu vm/output/
 ```
@@ -653,7 +666,7 @@ The `--pitfall` restart in the run above took 289 ms. That isn't the pitfall: in
 >
 > A pulse is a tiny asynchronous message, and like a message it carries a priority. A thread that receives a pulse takes on that priority, the same inheritance that made the controller run at 15 for the sensor. HAM sends its notification pulses at priority 253. So after its first pulse, `hamwatch` ran at 253 and stayed there, even while blocked waiting for the next one. Any work it did would now preempt almost everything on the system, including the real-time sensor.
 >
-> We hit this in our FaultLab project, where the process table showed the watchdog at 253 after every HAM restart. The fix is one channel flag, which stops priority inheritance for whatever arrives on that channel:
+> We hit this in our [FaultLab](https://github.com/Adhiraj36/faultlab) project, where the process table showed the watchdog at 253 after every HAM restart. The fix is one channel flag, which stops priority inheritance for whatever arrives on that channel:
 >
 > ```c
 > int chid = ChannelCreate(pitfall ? 0 : _NTO_CHF_FIXED_PRIORITY);
@@ -687,7 +700,7 @@ This is how NASA's Mars Pathfinder lander kept resetting in 1997, until the mute
 
 ### The chaos tool
 
-In our FaultLab dashboard, the message flood is the `INJECT_IPC_FLOOD` fault. Here it's a small command-line tool:
+In our [FaultLab](https://github.com/Adhiraj36/faultlab) dashboard, the message flood is the `INJECT_IPC_FLOOD` fault. Here it's a small command-line tool:
 
 ```text
 chaos flood <prio> [seconds]   8 SCHED_RR threads at <prio> MsgSend to the controller nonstop
