@@ -141,3 +141,4 @@ Resume protocol after a context reset: read this file top to bottom, then
 - 04:28 — FaultLab main 96d394e (A7 capture: live suite PASS 100/100, HAM 9.665 ms; README crash cell 9.7–41 ms).
   Gist: crash 9.7–41 ms, + recorded 100/100 run linked (docs/captures/…jsonl, on main). Hostage-row
   13–41 ms unchanged. Watcher re-armed until 16:00.
+- 04:29 — A7 replay page live: https://adhiraj36.github.io/faultlab/ (200; capture line 2002 suite_result score 100, PASS). Added to the gist DEVPOST For judges ("Try it without QNX").
