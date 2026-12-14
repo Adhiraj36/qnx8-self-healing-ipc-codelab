@@ -12,7 +12,7 @@ Resume protocol after a context reset: read this file top to bottom, then
 
 - [x] B1 hygiene (clone URL, FaultLab links, top block) — 9dbfd1e; hosted link pending B3
 - [x] B2 tools/to_claat.py -> codelab/qnx8-self-healing-ipc.md, Mermaid PNGs, claat render clean — 90cbbf7
-- [~] B3 GitHub Pages + homepage + topics — Pages built and VERIFIED on GitHub's servers (23:30); topics added; public URL blocked by the account-level zenrai.me redirect (see 23:17); homepage not set yet
+- [x] B3 GitHub Pages + homepage + topics — LIVE at https://adhiraj36.github.io/qnx8-self-healing-ipc-codelab/qnx8-self-healing-ipc/ (04:02); README link + repo homepage set; topics added
 - [x] B4 upstream PR to qnx/codelabs — https://github.com/qnx/codelabs/pull/158 (fork Adhiraj36/codelabs, branch qnx8-self-healing-ipc)
 - [ ] B5 Module 6 pickup (check every ~45 min; ship without it at 06:30)
 - [x] B6 FIELD_NOTES.md — 053cf9d + A3 control result folded into note 1 (23:45)
@@ -94,3 +94,10 @@ Resume protocol after a context reset: read this file top to bottom, then
   worked example quotes only recorded output (spot-checked pids/ms against docs/evidence on v2).
   Still untested: live agent, sporadic hog, hostage plain/fixed (wire only), DEADLOCK/LONG_BLOCK,
   run_smoke vs v2 smoke_test.py, skill end to end. Watcher restarted (25 min).
+- 00:40 — Adhiraj: shared 5-hour limit hit (resets 04:00); user away until 18:00. New rules: no more
+  subagents, no more B7 re-syncs (feat/mcp frozen at 4d14898 on v2 f73e74a, 26/26 on mock); custom
+  domain removed; B5 one pass only; B8 after A merges to main -> secret gist "FaultLab submission
+  drafts", URL at top of this log; hard stop 16:00 IST.
+- 04:02 — Limit reset. Live URL 200; headless Chromium: 8/8 steps, 3/3 images, only favicon 404.
+  README top link + `gh repo edit --homepage` done; PR #158 body gets a live-preview line.
+  Module 6 not on origin/main yet; faultlab main still a3c3f61 (v2 not merged).
