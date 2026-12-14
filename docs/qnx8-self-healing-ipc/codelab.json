@@ -3,7 +3,7 @@
   "format": "html",
   "prefix": "https://storage.googleapis.com",
   "mainga": "UA-49880327-14",
-  "updated": "2026-12-14T23:25:06+05:30",
+  "updated": "2026-12-14T23:26:15+05:30",
   "id": "qnx8-self-healing-ipc",
   "duration": 173,
   "title": "Building \u0026 Chaos-Testing Self-Healing IPC Pipelines on QNX 8.0 (with HAM \u0026 Priority Inheritance)",

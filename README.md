@@ -830,3 +830,11 @@ The `late 48` / `late 50` lines are the aftermath. The sensor owed 100 periods' 
 | the controller comes back every time you kill it | that's HAM working. Stop it first: `LD_LIBRARY_PATH=. ./hamctrl -stop` in `/data/home/root/codelab/step3-ham-recovery` |
 | `scp: dest open ".../actuator": Failure` after running programs by hand | QNX won't overwrite a program that is running. `slay actuator` (and so on) first; `verify.sh` does this for you |
 | a `verify.sh` reports `late` samples on a quiet system, or one slow HAM restart | emulator noise: QEMU only runs when the host schedules it (Modules 3 and 4). The checks allow 5 late samples per run; if a check fails on timing alone, rerun it |
+
+### Clean up
+
+```bash
+scripts/run-qemu.sh --stop     # stop the VM; vm/output/ keeps the image for next time
+rm -rf vm/output ~/codelab-vm  # or delete the image and mkqnximage's build folder too
+docker rm -f qnx-sdp           # macOS: remove the SDP container; the SDP itself stays in ~/qnx800
+```

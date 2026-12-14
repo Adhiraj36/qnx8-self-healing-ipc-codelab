@@ -811,6 +811,11 @@ chaos hog   &lt;prio&gt; [seconds]   one SCHED_FIFO busy loop per CPU at &lt;pri
 </td><td colspan="1" rowspan="1"><p>emulator noise: QEMU only runs when the host schedules it (Modules 3 and 4). The checks allow 5 late samples per run; if a check fails on timing alone, rerun it</p>
 </td></tr>
 </table>
+<h2 is-upgraded>Clean up</h2>
+<pre><code language="language-bash" class="language-bash">scripts/run-qemu.sh --stop     # stop the VM; vm/output/ keeps the image for next time
+rm -rf vm/output ~/codelab-vm  # or delete the image and mkqnximage&#39;s build folder too
+docker rm -f qnx-sdp           # macOS: remove the SDP container; the SDP itself stays in ~/qnx800
+</code></pre>
 
 
       </google-codelab-step>
