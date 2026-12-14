@@ -1,0 +1,26 @@
+{
+  "environment": "web",
+  "format": "html",
+  "prefix": "https://storage.googleapis.com",
+  "mainga": "UA-49880327-14",
+  "updated": "2026-12-14T23:13:00+05:30",
+  "id": "qnx8-self-healing-ipc",
+  "duration": 173,
+  "title": "Building \u0026 Chaos-Testing Self-Healing IPC Pipelines on QNX 8.0 (with HAM \u0026 Priority Inheritance)",
+  "authors": "Adhiraj36",
+  "summary": "Build a 50 Hz sensor, controller and actuator pipeline on QNX 8.0 in QEMU, then kill, freeze, flood and starve it, and measure how message passing, HAM and priority inheritance keep it on schedule.",
+  "source": "codelab/qnx8-self-healing-ipc.md",
+  "theme": "",
+  "status": [
+    "published"
+  ],
+  "category": [
+    "gettingstarted",
+    "real-time\u0026ipc"
+  ],
+  "tags": [
+    "intermediate"
+  ],
+  "feedback": "https://github.com/Adhiraj36/qnx8-self-healing-ipc-codelab/issues",
+  "url": "qnx8-self-healing-ipc"
+}

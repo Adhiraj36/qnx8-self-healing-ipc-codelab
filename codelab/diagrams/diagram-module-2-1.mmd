@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant C as client (child)
+    participant K as procnto (kernel)
+    participant S as server (parent)
+    C->>K: MsgSend(coid, msg, reply buffer)
+    Note over C: SEND-blocked until the server receives
+    S->>K: MsgReceive(chid)
+    K-->>S: msg copied in, rcvid returned
+    Note over C: REPLY-blocked until the server replies
+    S->>K: MsgReply(rcvid, reply)
+    K-->>C: reply copied out, MsgSend returns

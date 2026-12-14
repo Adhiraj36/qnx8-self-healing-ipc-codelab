@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant V as verify.sh
+    participant K as procnto
+    participant H as ham
+    participant W as hamwatch
+    participant C as controller
+    participant S as sensor
+    V->>K: kill -9 controller
+    K->>H: the controller died
+    H->>W: DEATH_PULSE (action 1), stopwatch starts
+    H->>C: start a new controller (action 2)
+    C->>K: name_attach("controller")
+    Note over S: one MsgSend fails at once (down 1)
+    S->>C: name_open("controller"), next sample ok
+    W->>C: name_open() reaches the new pid, stopwatch stops

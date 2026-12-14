@@ -1,0 +1,6 @@
+flowchart LR
+    S["sensor<br/>SCHED_FIFO 15, every 20 ms"] -->|"MsgSend, 10 ms timeout"| C["controller<br/>runs at its client's priority"]
+    C -->|"MsgSend"| A["actuator"]
+    H["QNX HAM<br/>ham + its guardian"] -.->|"restarts it when it dies"| C
+    H -.->|"death pulse"| W["hamwatch<br/>times each recovery"]
+    X["chaos<br/>IPC flood or CPU hog"] -.->|"Module 5"| C
