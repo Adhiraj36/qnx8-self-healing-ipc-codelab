@@ -3,7 +3,7 @@
 # Takes the same settings as the steps (see scripts/qnx.sh), e.g.:  QNX_DOCKER=qnx-sdp ./verify-all.sh
 cd "$(dirname "$0")"
 results=()
-for step in step1-hello-ipc step2-realtime-pipeline step3-ham-recovery step4-chaos-verification; do
+for step in step1-hello-ipc step2-realtime-pipeline step3-ham-recovery step4-chaos-verification step5-hostage-rescue; do
     echo; echo "########## $step"
     if "./$step/verify.sh"; then results+=("PASS  $step"); else results+=("FAIL  $step"); fi
 done

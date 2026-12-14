@@ -1,0 +1,28 @@
+=== A. plain channel: the server freezes holding message 25
+[holder] message 25 received: freezing before the reply
+[client] message 25: ETIMEDOUT after 57 ms
+--- pidin at t = 1 s, from prio 40
+     pid tid name               prio STATE          Blocked                     
+15003669   1 holder              15r STOPPED                                    
+15015958   1 client              15f SEND           15003669                    
+[holder] thawed: replying to message 25
+[client] message 60: answered after 47 ms
+[verify] t = 2.5 s: SIGCONT holder
+[client] 150 messages: 115 answered, 35 timed out, 0 server gone | longest wait 61 ms
+=== B. _NTO_CHF_UNBLOCK channel: the same freeze
+[holder] message 25 received: freezing before the reply
+--- pidin at t = 1 s, from prio 40
+     pid tid name               prio STATE          Blocked                     
+15073301   1 holder              15r STOPPED                                    
+15085590   1 client              15f REPLY          15073301                    
+[holder] thawed: replying to message 25
+[client] message 25: answered after 2007 ms
+[verify] t = 2.5 s: SIGCONT holder
+[client] 150 messages: 150 answered, 0 timed out, 0 server gone | longest wait 2007 ms
+=== C. _NTO_CHF_UNBLOCK channel + server-monitor -v 100 holder SIGKILL
+[holder] message 25 received: freezing before the reply
+[client] message 25: No such process after 166 ms
+--- pidin at t = 1 s, from prio 40
+     pid tid name               prio STATE          Blocked                     
+15167511   1 client              15f NANOSLEEP                                  
+[client] 150 messages: 24 answered, 0 timed out, 126 server gone | longest wait 166 ms

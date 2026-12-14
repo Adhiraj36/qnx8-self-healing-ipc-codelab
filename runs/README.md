@@ -1,11 +1,13 @@
 # Run records
 
-Two full runs of the codelab's four `verify.sh` steps on QNX 8.0, kept as the logs the steps wrote, so anyone can check that the outputs in the codelab come from real runs and that they pass the codelab's own checks.
+Runs of the codelab's `verify.sh` steps on QNX 8.0, kept as the logs the steps wrote, so anyone can check that the outputs in the codelab come from real runs and that they pass the codelab's own checks.
 
 | Run | What it is | Where it came from |
 |---|---|---|
 | [`2026-12-12-readme/`](2026-12-12-readme/) | The run the README and the codelab show | the output blocks in `README.md`, cut at `== Checks` (build and copy lines left out, as in the README). Module 3's `ls -l /dev/name/local/` dates it 2026-12-12 |
 | [`2026-12-14-2044/`](2026-12-14-2044/) | A later full run, not shown in the README | the raw `build/verify.log` of each step, written back to back on 2026-12-14 between 20:44:59 and 20:45:43 IST (file times), on the codelab's VM booted at 20:44 |
+| [`2026-12-15-step5-readme/`](2026-12-15-step5-readme/) | The Module 6 run the README shows | the raw `build/verify.log` of `step5-hostage-rescue` on 2026-12-15 around 04:15 IST, on FaultLab's QNX 8.0 VM (same image recipe, ssh port 2223) |
+| [`2026-12-15-0419/`](2026-12-15-0419/) | A full `verify-all.sh` run, all five steps | the raw `build/verify.log` of each step, 2026-12-15 04:18–04:19 IST, on FaultLab's QNX 8.0 VM |
 
 Both ran on the same setup: QNX SDP 8.0 (qcc 12.2.0), `aarch64le` image from `mkqnximage`, QEMU 11.1.4 with TCG on an Apple M3 Mac.
 

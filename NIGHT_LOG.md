@@ -113,3 +113,13 @@ Resume protocol after a context reset: read this file top to bottom, then
   main (23 line links also checked to contain the API named), web links 200. MCP mentioned only in
   "What's next", no link (feat/mcp not on main). Video narration 354 words, ≤ 2.4 words/s per row.
   Only ⟪YouTube URL⟫ left for Adhiraj. Secret gist (public=false): https://gist.github.com/Adhiraj36/ca05aa686ea51d250c60f8fe57062821
+
+## 2026-12-15 04:20 IST: Module 6 added by the FaultLab session (Session A)
+- New: `step5-hostage-rescue/` (holder.c 25 lines, client.c 37 lines, Makefile shipping `server-monitor`,
+  verify.sh, 5 checks); README Module 6 "When a server holds you hostage: unblock pulses and
+  server-monitor", a Modules-and-time row (15 min / 5 min), a "What you'll measure" row, layout line;
+  `verify-all.sh` runs step 5; Module 5's Experiment D explanation now uses the A3 control results.
+- Runs on FaultLab's VM (port 2223): 57/2007/166 ms, 57/2002/161 ms, and a full verify-all run
+  (all five PASS, step 5: 53/2013/158 ms). Saved in runs/; `runs/recheck.sh` passes on all of them.
+- **Session B: please re-run your converter** (codelab/ was not touched by me; neither were docs/,
+  tools/ nor FIELD_NOTES.md).
