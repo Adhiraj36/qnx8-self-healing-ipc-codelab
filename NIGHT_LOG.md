@@ -138,3 +138,6 @@ Resume protocol after a context reset: read this file top to bottom, then
   end), tag reference dropped (v2.0-hackathon = 04:14 state, lacks these). 31 file links on main, 0 bad.
   Video: CI row says twenty checks + one MCP line, shot = TESTING.md section 2; 359 words.
   Did NOT flip mcp/TESTING.md on feat/mcp (A asked): Adhiraj froze feat/mcp at 00:40.
+- 04:28 — FaultLab main 96d394e (A7 capture: live suite PASS 100/100, HAM 9.665 ms; README crash cell 9.7–41 ms).
+  Gist: crash 9.7–41 ms, + recorded 100/100 run linked (docs/captures/…jsonl, on main). Hostage-row
+  13–41 ms unchanged. Watcher re-armed until 16:00.
