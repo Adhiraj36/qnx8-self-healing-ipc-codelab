@@ -147,3 +147,8 @@ Resume protocol after a context reset: read this file top to bottom, then
   undetected, as in the recorded run), Matrix panel + screenshot linked (on main), capture length dropped
   (74/75/80 s in different places), What's next: v2 faults as suite phases. Video note: no detection claim
   for the server-monitor take.
+- 04:43 — FaultLab main 1426f31: NIGHT_LOG only (A wrapped up, FaultLab VM shut down 04:38); no number
+  changes, gist unchanged. All of B1–B8 done; Session B stops here (no watcher re-armed). For Adhiraj:
+  record the video (VIDEO_SCRIPT in the gist), add the YouTube URL; decide on mcp/TESTING.md banner
+  ("tested on mock" on main, live pass in docs/evidence/a9-mcp-live-check*.txt); the codelab VM was
+  never touched by B and may still be running (see the end-of-session message).
