@@ -401,7 +401,7 @@ def overview(pre: list[str], repo_layout: list[str] | None, extra_modules=()) ->
         "- How to give a real-time client a hard bound with `SCHED_FIFO`, absolute `clock_nanosleep()` and `TimerTimeout()`",
         "- How the High Availability Manager (HAM) restarts a crashed server in milliseconds, and why its priority-253 pulses need `_NTO_CHF_FIXED_PRIORITY`",
         "- How priority-ordered message queues and priority inheritance protect a real-time client, and what priority inversion looks like when you turn inheritance off",
-    ] + [f"- {title}: {goal}" for n, title, goal in extra_modules] + [
+    ] + [f"- {title}: {goal}" if goal else f"- {title}" for n, title, goal in extra_modules] + [
         "",
         "### What you'll need", "",
         "- A computer running x86_64 Linux (we used Ubuntu 22.04) or an Apple Silicon Mac; Windows via WSL2 should work but we have not tested it",

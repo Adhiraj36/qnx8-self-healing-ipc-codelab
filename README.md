@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Codelab** | **[Open the hosted codelab](https://adhiraj36.github.io/qnx8-self-healing-ipc-codelab/qnx8-self-healing-ipc/)** · Submitted to the official QNX codelabs: [qnx/codelabs#158](https://github.com/qnx/codelabs/pull/158) |
-| **Time** | about 2 h with the SDP already installed; up to 3.5 h the first time (most of it the 3.6 GB SDP download) |
+| **Time** | about 2¼ h with the SDP already installed; up to 3¾ h the first time (most of it the 3.6 GB SDP download) |
 | **Level** | intermediate: you know C and a Unix shell; no QNX experience needed |
 | **You'll build** | a 50 Hz real-time sensor → controller → actuator pipeline on QNX 8.0 in QEMU that QNX HAM restarts in ~12 ms when it crashes, plus a chaos tool that proves priority inheritance by breaking it |
 | **Companion project** | [FaultLab](https://github.com/Adhiraj36/faultlab): the same techniques as a fault-injection dashboard and CI gate |
@@ -817,6 +817,10 @@ The `late 48` / `late 50` lines are the aftermath. The sensor owed 100 periods' 
 ---
 
 ## Module 6: When a server holds you hostage: unblock pulses and `server-monitor`
+
+**Folder:** `step5-hostage-rescue/`.
+
+**Goal:** a client that a frozen server holds hostage on an `_NTO_CHF_UNBLOCK` channel is freed in bounded time, by QNX's `server-monitor`.
 
 In Module 3 we stepped around a pitfall: the channel `name_attach()` creates has `_NTO_CHF_UNBLOCK` set, and a frozen server on such a channel can hold a client past its timeout. We created our own channels instead. But you can't always choose. Every resource manager has that flag on its channel, and that includes every driver, `io-sock`, `devb-*` and your own resmgr. A client of a resource manager that freezes while it holds a request can't rely on its own timeout.
 
