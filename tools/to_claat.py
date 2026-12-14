@@ -366,7 +366,23 @@ def top_block(pre: list[str]) -> tuple[dict[str, str], list[str]]:
     return info, rest
 
 
-def overview(pre: list[str], repo_layout: list[str] | None) -> list[str]:
+def module_goal(body: list[str]) -> str:
+    """A module's '**Goal:**' line, with a following bullet list folded in."""
+    for k, l in enumerate(body):
+        if l.startswith("**Goal:**"):
+            goal = strip_md(l.split("**Goal:**", 1)[1])
+            if goal.endswith(":"):
+                items = []
+                for nxt in body[k + 1:]:
+                    if not nxt.startswith("- "):
+                        break
+                    items.append(strip_md(nxt[2:]).rstrip(";."))
+                goal = goal + " " + "; ".join(items) + "." if items else goal.rstrip(":") + "."
+            return goal
+    return ""
+
+
+def overview(pre: list[str], repo_layout: list[str] | None, extra_modules=()) -> list[str]:
     info, pre = top_block(pre)
     pre = [l for l in pre if not l.startswith("# ")]
     # Split the preamble at its first '### ' heading: intro paragraphs, then subsections.
@@ -385,6 +401,7 @@ def overview(pre: list[str], repo_layout: list[str] | None) -> list[str]:
         "- How to give a real-time client a hard bound with `SCHED_FIFO`, absolute `clock_nanosleep()` and `TimerTimeout()`",
         "- How the High Availability Manager (HAM) restarts a crashed server in milliseconds, and why its priority-253 pulses need `_NTO_CHF_FIXED_PRIORITY`",
         "- How priority-ordered message queues and priority inheritance protect a real-time client, and what priority inversion looks like when you turn inheritance off",
+    ] + [f"- {title}: {goal}" for n, title, goal in extra_modules] + [
         "",
         "### What you'll need", "",
         "- A computer running x86_64 Linux (we used Ubuntu 22.04) or an Apple Silicon Mac; Windows via WSL2 should work but we have not tested it",
@@ -416,18 +433,7 @@ def closing(sections, extra_next: list[str]) -> list[str]:
            f"mechanism kept it on schedule, and what happened when one was missing.", "",
            "### What we've covered", ""]
     for t, body in modules:
-        goal = ""
-        for k, l in enumerate(body):
-            if l.startswith("**Goal:**"):
-                goal = strip_md(l.split("**Goal:**", 1)[1])
-                if goal.endswith(":"):      # "...: " followed by a bullet list
-                    items = []
-                    for nxt in body[k + 1:]:
-                        if not nxt.startswith("- "):
-                            break
-                        items.append(strip_md(nxt[2:]).rstrip(";."))
-                    goal = goal + " " + "; ".join(items) + "." if items else goal.rstrip(":") + "."
-                break
+        goal = module_goal(body)
         title = step_title(re.sub(r"^Module\s+\d+:\s*", "", t))
         out.append(f"- **{title}**: {goal}" if goal else f"- {title}")
     out += [""]
@@ -469,7 +475,10 @@ def build(args) -> str:
     layout = next((b for t, b in sections if t.lower().startswith("repository layout")), None)
     if layout is not None:
         layout = ["### The repository" if l.startswith("## ") else l for l in layout]
-    out += body(overview(pre, layout), "overview") + [""]
+    # Modules past the five the curated "What you'll learn" list covers get a generated bullet.
+    extra = [(int(MODULE_RE.match(t).group(1)), step_title(re.sub(r"^Module\s+\d+:\s*", "", t)), module_goal(b))
+             for t, b in sections if MODULE_RE.match(t) and int(MODULE_RE.match(t).group(1)) > 5]
+    out += body(overview(pre, layout, extra), "overview") + [""]
 
     handled = {"repository layout", "where to go next"}
     troubleshooting = None
