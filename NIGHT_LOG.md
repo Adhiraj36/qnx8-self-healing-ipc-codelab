@@ -123,3 +123,11 @@ Resume protocol after a context reset: read this file top to bottom, then
   (all five PASS, step 5: 53/2013/158 ms). Saved in runs/; `runs/recheck.sh` passes on all of them.
 - **Session B: please re-run your converter** (codelab/ was not touched by me; neither were docs/,
   tools/ nor FIELD_NOTES.md).
+- 04:23 — B5 done (one pass) on A's Module 6 (32e3a13): runs/recheck.sh all PASS (incl. A's 2026-12-15
+  runs); to_claat.py -> 9 steps, 40 blocks byte-identical (md + HTML). README: Module 6 got the
+  **Folder:**/**Goal:** lines the other modules have (its Overview/Congratulations bullets were empty),
+  Time row -> 2¼ h / 3¾ h from the modules table; to_claat: no dangling ': ' for goal-less modules.
+  9120d46 pushed; Pages built 9120d46; live headless check 9/9 steps, 3/3 images (favicon 404 only).
+  PR #158: fork 912a993 (markdown/ only; claat ok, generate 0 warnings, 41/41 tests); body -> "Six
+  modules, about 3¼ hours", item 6 with the README's 57 / 2007 / 166 ms, "40 blocks". Gist DEVPOST ->
+  "six modules". Remaining: watch faultlab main for number changes until 16:00, else done.
