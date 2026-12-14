@@ -131,3 +131,10 @@ Resume protocol after a context reset: read this file top to bottom, then
   PR #158: fork 912a993 (markdown/ only; claat ok, generate 0 warnings, 41/41 tests); body -> "Six
   modules, about 3¼ hours", item 6 with the README's 57 / 2007 / 166 ms, "40 blocks". Gist DEVPOST ->
   "six modules". Remaining: watch faultlab main for number changes until 16:00, else done.
+- 04:25 — FaultLab main 067f74a (A): smoke_test.py 20 checks + --junit (a9-smoke-v2-checks.txt: 20/20);
+  feat/mcp merged (5e750e5, mcp/ only); MCP live: a9-mcp-live-check.txt 8/8 PASS, -v2-faults-smoke 15/15
+  PASS (0 FAIL; counted). qnx/ + build.sh unchanged since 0e55d64, so line links hold. Gist updated:
+  20/20 + --junit, MCP moved from "What's next" to "What it does" (tools live-tested; skill not run end to
+  end), tag reference dropped (v2.0-hackathon = 04:14 state, lacks these). 31 file links on main, 0 bad.
+  Video: CI row says twenty checks + one MCP line, shot = TESTING.md section 2; 359 words.
+  Did NOT flip mcp/TESTING.md on feat/mcp (A asked): Adhiraj froze feat/mcp at 00:40.
