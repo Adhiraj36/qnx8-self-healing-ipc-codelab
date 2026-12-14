@@ -826,6 +826,7 @@ chaos hog   &lt;prio&gt; [seconds]   one SCHED_FIFO busy loop per CPU at &lt;pri
 <li><strong>Skip missed periods.</strong> Make the sensor skip periods it has already missed, rather than catching up in a burst, and compare experiment D&#39;s output.</li>
 <li><strong>Run on real hardware.</strong> Point <code>QNX_SSH</code> at a QNX 8.0 board, set <code>QNX_ARCH</code> if it&#39;s x86_64, and rerun <code>./verify-all.sh</code>. Without the emulator&#39;s timer noise, try tightening <code>DEADLINE_NS</code>.</li>
 <li><a href="https://github.com/Adhiraj36/faultlab" target="_blank">FaultLab</a>: the same pipeline with a fault-injection agent, a live dashboard, a 30 s resilience suite and a CI smoke test.</li>
+<li><a href="https://github.com/Adhiraj36/qnx8-self-healing-ipc-codelab/blob/main/FIELD_NOTES.md" target="_blank">Field notes for the QNX team</a>: every sharp edge we hit, with its cause, our reproduction and a suggested fix.</li>
 <li>QNX documentation: <a href="https://www.qnx.com/developers/docs/8.0/" target="_blank">QNX OS 8.0 documentation</a>, including the <em>Programmer&#39;s Guide</em> chapters on message passing and the High Availability Framework.</li>
 <li>Found a problem in this codelab? <a href="https://github.com/Adhiraj36/qnx8-self-healing-ipc-codelab/issues" target="_blank">Open an issue</a>.</li>
 </ul>

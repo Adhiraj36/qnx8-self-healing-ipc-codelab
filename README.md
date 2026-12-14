@@ -7,6 +7,7 @@
 | **Level** | intermediate: you know C and a Unix shell; no QNX experience needed |
 | **You'll build** | a 50 Hz real-time sensor → controller → actuator pipeline on QNX 8.0 in QEMU that QNX HAM restarts in ~12 ms when it crashes, plus a chaos tool that proves priority inheritance by breaking it |
 | **Companion project** | [FaultLab](https://github.com/Adhiraj36/faultlab): the same techniques as a fault-injection dashboard and CI gate |
+| **Field notes** | [FIELD_NOTES.md](FIELD_NOTES.md): the seven sharp edges we hit, with repro and a suggested fix each, for the QNX team |
 
 In this codelab you build a small real-time control pipeline on QNX 8.0: a **sensor**, a **controller** and an **actuator** that talk through QNX native message passing. Then you try to break it. You will kill the controller, freeze it, flood it with messages and starve it of CPU, and measure what each fault does to the sensor's deadlines.
 

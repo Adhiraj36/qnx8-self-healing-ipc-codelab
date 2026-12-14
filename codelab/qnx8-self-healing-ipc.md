@@ -825,5 +825,6 @@ You booted QNX 8.0 in QEMU, built a real-time pipeline on native message passing
 - **Run on real hardware.** Point `QNX_SSH` at a QNX 8.0 board, set `QNX_ARCH` if it's x86_64, and rerun `./verify-all.sh`. Without the emulator's timer noise, try tightening `DEADLINE_NS`.
 
 - [FaultLab](https://github.com/Adhiraj36/faultlab): the same pipeline with a fault-injection agent, a live dashboard, a 30 s resilience suite and a CI smoke test.
+- [Field notes for the QNX team](https://github.com/Adhiraj36/qnx8-self-healing-ipc-codelab/blob/main/FIELD_NOTES.md): every sharp edge we hit, with its cause, our reproduction and a suggested fix.
 - QNX documentation: [QNX OS 8.0 documentation](https://www.qnx.com/developers/docs/8.0/), including the *Programmer's Guide* chapters on message passing and the High Availability Framework.
 - Found a problem in this codelab? [Open an issue](https://github.com/Adhiraj36/qnx8-self-healing-ipc-codelab/issues).
