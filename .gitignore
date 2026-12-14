@@ -1,0 +1,6 @@
+vm/
+*/build/
+.DS_Store
+# Safety nets: disk images anywhere in the tree
+*.img
+.env
