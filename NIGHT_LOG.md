@@ -16,7 +16,7 @@ Resume protocol after a context reset: read this file top to bottom, then
 - [x] B4 upstream PR to qnx/codelabs — https://github.com/qnx/codelabs/pull/158 (fork Adhiraj36/codelabs, branch qnx8-self-healing-ipc)
 - [ ] B5 Module 6 pickup (check every ~45 min; ship without it at 06:30)
 - [~] B6 FIELD_NOTES.md — 053cf9d; Experiment D control result PENDING (A3, ~03:30 in ~/faultlab/NIGHT_LOG.md)
-- [ ] B7 FaultLab mcp/ (feat/mcp): MCP server, SKILL.md, mock tests, TESTING.md
+- [x] B7 FaultLab mcp/ (feat/mcp): MCP server, SKILL.md, mock tests, TESTING.md — origin/feat/mcp @25c7bc9, TESTED ON MOCK ONLY
 - [ ] B8 DEVPOST.md + VIDEO_SCRIPT.md (local, NOT committed)
 
 ## Log (IST)
@@ -54,9 +54,22 @@ Resume protocol after a context reset: read this file top to bottom, then
   no UNBLOCK flag, so D is framed as an open question. ham_action_notify_pulse() page says
   nothing about pulse priority. SDP refs: qemu/runimage:124 (virt-4.2),
   qemu/snippets/definitions.type_qemu:32 (devb-virtio smem=0xa003e00,irq=79).
-- 23:27 — B4 PR opened: qnx/codelabs#158. Locally in the fork: claat export OK,
+- 23:22 — B4 PR opened: qnx/codelabs#158. Locally in the fork: claat export OK,
   generate-codelabs.js 21 codelabs / 0 warnings, node --test 41/41 pass; our card renders
   first on their landing page with a new "Real-Time & IPC" topic. Fork clone lives in the
   scratchpad (re-clone github.com/Adhiraj36/codelabs branch qnx8-self-healing-ipc if gone).
   To update the PR after Module 6: copy codelab/*.md + *.png into markdown/qnx8-self-healing-ipc/,
   commit, push to that branch.
+- 23:25 — Run records: scripts/qnx.sh QNX_LOG=<log> offline re-check; runs/2026-12-12-readme
+  (from README blocks) + runs/2026-12-14-2044 (raw build/verify.log, file times 20:44:59–20:45:43).
+  runs/recheck.sh: 8/8 PASS; README check blocks recomputed identically. Run 2 reproduces
+  Experiment D (worst 1968 ms, same pidin picture). Pushed 55525fe; PR #158 branch synced (3f475d4).
+- 23:27 — Asked A to do Module 6 in its own clone (not this working tree). Background watcher
+  (scratchpad/watch.sh 45) wakes me on: step5 on origin/main, A3 result, Pages 200, or 45 min.
+- 23:31 — B7 fork finished; verified by me: only mcp/ changed, no secrets, mock refuses :9090,
+  `cd ~/faultlab-mcp/mcp && .venv/bin/python -m unittest discover -s tests` -> 18/18 OK.
+  Commits aff8da5 abb3494 f54829c 6379beb 25c7bc9 on origin/feat/mcp. Untested pending A:
+  success paths of get_graph_history / inject_hostage / inject_inversion, detections, telemetry
+  frames, the skill end to end. Live test for A (in mcp/TESTING.md):
+  `cd ~/faultlab-mcp/mcp && FAULTLAB_PORT=9090 FAULTLAB_REPO=$HOME/faultlab .venv/bin/python tests/live_check.py --out /tmp/mcp-live.json`
+  NOTE: feat/mcp branches from a3c3f61 (not A's latest v2): rebase/merge onto v2 before any PR.
