@@ -142,3 +142,8 @@ Resume protocol after a context reset: read this file top to bottom, then
   Gist: crash 9.7–41 ms, + recorded 100/100 run linked (docs/captures/…jsonl, on main). Hostage-row
   13–41 ms unchanged. Watcher re-armed until 16:00.
 - 04:29 — A7 replay page live: https://adhiraj36.github.io/faultlab/ (200; capture line 2002 suite_result score 100, PASS). Added to the gist DEVPOST For judges ("Try it without QNX").
+- 04:38 — FaultLab main 87fc0ab (A: Matrix panel e58e3d3, replay link, handoff). Gist: HOSTAGE claim softened
+  (fired 37–88 ms when the hold was long enough to be sampled; a ~155 ms server-monitor rescue can go
+  undetected, as in the recorded run), Matrix panel + screenshot linked (on main), capture length dropped
+  (74/75/80 s in different places), What's next: v2 faults as suite phases. Video note: no detection claim
+  for the server-monitor take.
