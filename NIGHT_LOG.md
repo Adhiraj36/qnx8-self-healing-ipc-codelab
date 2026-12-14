@@ -1,5 +1,7 @@
 # Night log — Session B (codelab / tutorial)
 
+**Submission drafts (secret gist, DEVPOST.md + VIDEO_SCRIPT.md): https://gist.github.com/Adhiraj36/ca05aa686ea51d250c60f8fe57062821**
+
 Session B owns this repo. Session A owns the QNX VM and the FaultLab repo.
 Hard rules: never touch the VM; FaultLab edits only under `mcp/` on branch
 `feat/mcp` (worktree at `~/faultlab-mcp`); never invent output; features stop
@@ -17,7 +19,7 @@ Resume protocol after a context reset: read this file top to bottom, then
 - [ ] B5 Module 6 pickup (check every ~45 min; ship without it at 06:30)
 - [x] B6 FIELD_NOTES.md — 053cf9d + A3 control result folded into note 1 (23:45)
 - [x] B7 FaultLab mcp/ (feat/mcp): MCP server, SKILL.md, mock tests, TESTING.md — origin/feat/mcp @0aeb70b (rebased on v2 3160d16), 25/25 on mock, TESTED ON MOCK ONLY
-- [ ] B8 DEVPOST.md + VIDEO_SCRIPT.md (local, NOT committed)
+- [x] B8 DEVPOST.md + VIDEO_SCRIPT.md (local, NOT committed)
 
 ## Log (IST)
 
@@ -101,3 +103,13 @@ Resume protocol after a context reset: read this file top to bottom, then
 - 04:02 — Limit reset. Live URL 200; headless Chromium: 8/8 steps, 3/3 images, only favicon 404.
   README top link + `gh repo edit --homepage` done; PR #158 body gets a live-preview line.
   Module 6 not on origin/main yet; faultlab main still a3c3f61 (v2 not merged).
+- 04:18 — B8 done. FaultLab main = v2 merged + tag v2.0-hackathon (0e55d64; A's "6 PM HANDOFF").
+  DEVPOST.md + VIDEO_SCRIPT.md finalized from A's README Resilience Matrix (every cell from docs/evidence):
+  crash 13–41 ms; hostage 1957 ms -> 153–159 ms (server-monitor), detect 37–88 ms; inversion 101–102
+  misses/1.97 s -> 5–9/≤2.8 ms, detect 166–344 ms; starvation 100–101 -> 0–1 (sporadic), STARVATION
+  429–445 ms incl. io-sock/devb-virtio; flood@20 100 misses, STARVATION 413–414 ms, flood@8 0 misses;
+  smoke 13/13 exit 0. Fixed two draft errors against main: smoke_test.py has no --junit, and the
+  prio-20 flood is a passing contrast check, not a FAIL. 31 links checked: 26 file links all exist on
+  main (23 line links also checked to contain the API named), web links 200. MCP mentioned only in
+  "What's next", no link (feat/mcp not on main). Video narration 354 words, ≤ 2.4 words/s per row.
+  Only ⟪YouTube URL⟫ left for Adhiraj. Secret gist (public=false): https://gist.github.com/Adhiraj36/ca05aa686ea51d250c60f8fe57062821
