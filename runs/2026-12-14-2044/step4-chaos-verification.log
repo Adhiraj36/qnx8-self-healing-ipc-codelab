@@ -1,0 +1,33 @@
+=== A. IPC flood BELOW the sensor: 8 threads at prio 8
+[sensor]  1s: ok 50  late  0  stalled  0  down 0 | worst    6474 us | controller ran at prio 15
+[verify] t = 1 s: chaos flood 8
+[sensor]  2s: ok 50  late  0  stalled  0  down 0 | worst    1759 us | controller ran at prio 15
+[sensor]  3s: ok 50  late  0  stalled  0  down 0 | worst    1988 us | controller ran at prio 15
+[chaos] flood: 8 threads at prio 8 sent 32139 messages in 2 s; the controller served them at prio 8
+[sensor]  4s: ok 50  late  0  stalled  0  down 0 | worst    4383 us | controller ran at prio 15
+=== B. IPC flood ABOVE the sensor: 8 threads at prio 20
+[sensor]  1s: ok 50  late  0  stalled  0  down 0 | worst    5297 us | controller ran at prio 15
+[verify] t = 1 s: chaos flood 20
+[sensor]  2s: ok  1  late  0  stalled 49  down 0 | worst    1376 us | controller ran at prio 15
+[sensor]  3s: ok  0  late  0  stalled 50  down 0 | worst       0 us | controller ran at prio 15
+[chaos] flood: 8 threads at prio 20 sent 30115 messages in 2 s; the controller served them at prio 20
+[sensor]  4s: ok 50  late  0  stalled  0  down 0 | worst    8336 us | controller ran at prio 15
+=== C. CPU hog at prio 12, priority inheritance ON
+[sensor]  1s: ok 50  late  0  stalled  0  down 0 | worst    5675 us | controller ran at prio 15
+[verify] t = 1 s: chaos hog 12
+[sensor]  2s: ok 50  late  0  stalled  0  down 0 | worst    5248 us | controller ran at prio 15
+[sensor]  3s: ok 50  late  0  stalled  0  down 0 | worst    5293 us | controller ran at prio 15
+[chaos] hog: 2 threads (1 per CPU) spun at prio 12 for 2 s
+[sensor]  4s: ok 50  late  0  stalled  0  down 0 | worst    4303 us | controller ran at prio 15
+=== D. CPU hog at prio 12, inheritance OFF (controller -F)
+[sensor]  1s: ok 50  late  0  stalled  0  down 0 | worst    5265 us | controller ran at prio 10
+[verify] t = 1 s: chaos hog 12
+--- pidin at t = 1.5 s, from prio 40
+     pid tid name                         prio STATE          Blocked                     
+ 1736725   1 ./actuator                    10r RECEIVE        1                           
+ 1736726   1 ./controller                  10r READY                                      
+ 1753111   1 ./sensor                      15f REPLY          1736726                     
+[chaos] hog: 2 threads (1 per CPU) spun at prio 12 for 2 s
+[sensor]  2s: ok  1  late 48  stalled  1  down 0 | worst 1968881 us | controller ran at prio 10
+[sensor]  3s: ok  0  late 50  stalled  0  down 0 | worst 1016026 us | controller ran at prio 10
+[sensor]  4s: ok 49  late  1  stalled  0  down 0 | worst   21396 us | controller ran at prio 10

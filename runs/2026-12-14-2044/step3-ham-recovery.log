@@ -1,0 +1,21 @@
+=== HAM is running
+     pid tid name                         prio STATE          Blocked                     
+ 1159189   1 ./ham                         10r RECEIVE        1                           
+ 1167383   1 lab/step3-ham-recovery/./ham  10r RECEIVE        1                           
+[hamwatch] HAM started the controller (pid 1216538) and will restart it if it dies
+=== 6 s at 50 Hz; the controller is SIGKILLed at t = 2 s and t = 4 s
+[sensor]  1s: ok 48  late  2  stalled  0  down 0 | worst   11759 us | controller ran at prio 15
+[sensor]  2s: ok 50  late  0  stalled  0  down 0 | worst    4873 us | controller ran at prio 15
+[verify] t = 2 s: kill -9 controller
+[hamwatch] controller 1216538 died; HAM restarted it as pid 1245210, serving again in 9.50 ms (hamwatch runs at prio 10)
+[sensor]  3s: ok 49  late  0  stalled  0  down 1 | worst    4933 us | controller ran at prio 15
+[sensor]  4s: ok 50  late  0  stalled  0  down 0 | worst    4872 us | controller ran at prio 15
+[verify] t = 4 s: kill -9 controller
+[hamwatch] controller 1245210 died; HAM restarted it as pid 1261594, serving again in 10.25 ms (hamwatch runs at prio 10)
+[sensor]  5s: ok 49  late  0  stalled  0  down 1 | worst    6112 us | controller ran at prio 15
+[sensor]  6s: ok 50  late  0  stalled  0  down 0 | worst    6956 us | controller ran at prio 15
+=== The pitfall: hamwatch --pitfall (its channel without _NTO_CHF_FIXED_PRIORITY)
+[hamwatch] HAM started the controller (pid 1331226) and will restart it if it dies
+[hamwatch] controller 1331226 died; HAM restarted it as pid 1347609, serving again in 8.78 ms (hamwatch runs at prio 253)
+     pid tid name                         prio STATE          Blocked                     
+ 1323031   1 ./hamwatch                   253r RECEIVE        1                           

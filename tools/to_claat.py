@@ -223,6 +223,14 @@ def fix_inline(lines: list[str]) -> list[str]:
             # Anchors into other README sections don't exist in a multi-step codelab.
             line = re.sub(r"\[([^\]]+)\]\(#[^)]*\)", r"\1", line)
             line = line.replace("this README", "this codelab")
+            # Links to files in this repo -> GitHub, so they work on the hosted codelab.
+            def repo_link(m):
+                bang, text, path = m.group(1), m.group(2), m.group(3).rstrip("/")
+                if bang or not (ROOT / path).exists():       # images stay local
+                    return m.group(0)
+                kind = "tree" if (ROOT / path).is_dir() else "blob"
+                return f"[{text}]({REPO_URL}/{kind}/main/{path})"
+            line = re.sub(r"(!?)\[([^\]]*)\]\((?!https?:|#|mailto:)([^)\s]+)\)", repo_link, line)
             if line.startswith("**Folder:**"):
                 def link(m):
                     name = m.group(1)

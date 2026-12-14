@@ -33,7 +33,7 @@ A `pidin` taken at t = 1.5 s from priority 40 shows the state:
  8531991   1 ./sensor                      15f REPLY          8515606
 ```
 
-In a separate test that logged every `MsgSend()` with a 15 ms timeout, every send to a *frozen* (`SIGSTOP`) controller timed out after 15–20 ms, while a single send to the *starved* one took 994 ms.
+A second full run on 14 December reproduced it exactly: worst response 1968 ms, and the same `pidin` picture, `sensor 15f REPLY` on `controller 10r READY` ([runs/2026-12-14-2044/step4-chaos-verification.log](runs/2026-12-14-2044/step4-chaos-verification.log)). In a separate test that logged every `MsgSend()` with a 15 ms timeout, every send to a *frozen* (`SIGSTOP`) controller timed out after 15–20 ms, while a single send to the *starved* one took 994 ms.
 
 **What we ruled out.**
 - The controller's channel does **not** have `_NTO_CHF_UNBLOCK`. `attach()` in `step2-realtime-pipeline/pipeline.h` creates it with `ChannelCreate(_NTO_CHF_FIXED_PRIORITY)` and no other flags. So the note on the `TimerTimeout()` page ("`MsgSend*()` doesn't unblock if the server ... has specified `_NTO_CHF_UNBLOCK`") shouldn't apply.

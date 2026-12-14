@@ -82,3 +82,13 @@ finish() {
     if [ "$FAILED" = 0 ]; then echo "== $STEP: all checks passed"
     else echo "== $STEP: some checks FAILED (full output in $LOG)"; exit 1; fi
 }
+
+# QNX_LOG=<file>: re-check a saved run offline. Nothing is built and no QNX target is needed:
+# the step's own checks judge that log (e.g. the run records in runs/).
+if [ -n "${QNX_LOG:-}" ]; then
+    [ -f "$QNX_LOG" ] || { echo "QNX_LOG: no such file: $QNX_LOG"; exit 1; }
+    LOG="$(cd "$(dirname "$QNX_LOG")" && pwd)/$(basename "$QNX_LOG")"
+    build()      { echo "== Re-checking a saved run of $STEP: ${QNX_LOG} (no build, no QNX target)"; }
+    deploy()     { :; }
+    run_on_qnx() { cat >/dev/null; cat "$LOG"; }
+fi

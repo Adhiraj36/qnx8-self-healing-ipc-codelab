@@ -1,0 +1,12 @@
+=== 5 s at 50 Hz; the controller is frozen (SIGSTOP) from t = 2 s to t = 3 s
+[sensor]  1s: ok 50  late  0  stalled  0  down 0 | worst    4525 us | controller ran at prio 15
+[sensor]  2s: ok 50  late  0  stalled  0  down 0 | worst    4137 us | controller ran at prio 15
+[verify] t = 2 s: controller frozen (SIGSTOP)
+[sensor]  3s: ok  0  late  0  stalled 50  down 0 | worst       0 us | controller ran at prio 15
+[verify] t = 3 s: controller resumed (SIGCONT)
+[sensor]  4s: ok 47  late  1  stalled  2  down 0 | worst   13281 us | controller ran at prio 15
+[sensor]  5s: ok 50  late  0  stalled  0  down 0 | worst    4633 us | controller ran at prio 15
+=== The servers' priorities afterwards: both inherited the sensor's 15
+     pid tid name                         prio STATE          Blocked                     
+  933909   1 ./actuator                    15r RECEIVE        1                           
+  933911   1 ./controller                  15r RECEIVE        1                           

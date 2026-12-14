@@ -1,0 +1,20 @@
+=== 1000 timed round trips
+[server] pid 716821 created channel 1
+[client] pid 720918 connected to the channel: coid 0x40000001
+[client] first reply: 42 (sent 21)
+[client] 1000 round trips: min 34.0 us, avg 42.5 us, max 204.0 us
+[server] done; client exited with status 0
+=== Again, with the server holding the first message for 2 s at each stage
+[server] pid 729109 created channel 1
+[client] pid 733206 connected to the channel: coid 0x40000001
+--- t = 1 s: the server hasn't called MsgReceive() yet
+     pid tid name                         prio STATE          Blocked                     
+  729109   1 ./hello_ipc                   10r NANOSLEEP                                  
+  733206   1 ./hello_ipc                   10r SEND           729109                      
+--- t = 3 s: the server has the message but hasn't replied
+     pid tid name                         prio STATE          Blocked                     
+  729109   1 ./hello_ipc                   10r NANOSLEEP                                  
+  733206   1 ./hello_ipc                   10r REPLY          729109                      
+[client] first reply: 42 (sent 21)
+[client] 1000 round trips: min 40.0 us, avg 70.6 us, max 1707.0 us
+[server] done; client exited with status 0
