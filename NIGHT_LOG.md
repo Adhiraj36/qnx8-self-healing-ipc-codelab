@@ -15,7 +15,7 @@ Resume protocol after a context reset: read this file top to bottom, then
 - [~] B3 GitHub Pages + homepage + topics — Pages built and VERIFIED on GitHub's servers (23:30); topics added; public URL blocked by the account-level zenrai.me redirect (see 23:17); homepage not set yet
 - [x] B4 upstream PR to qnx/codelabs — https://github.com/qnx/codelabs/pull/158 (fork Adhiraj36/codelabs, branch qnx8-self-healing-ipc)
 - [ ] B5 Module 6 pickup (check every ~45 min; ship without it at 06:30)
-- [~] B6 FIELD_NOTES.md — 053cf9d; Experiment D control result PENDING (A3, ~03:30 in ~/faultlab/NIGHT_LOG.md)
+- [x] B6 FIELD_NOTES.md — 053cf9d + A3 control result folded into note 1 (23:45)
 - [x] B7 FaultLab mcp/ (feat/mcp): MCP server, SKILL.md, mock tests, TESTING.md — origin/feat/mcp @25c7bc9, TESTED ON MOCK ONLY
 - [ ] B8 DEVPOST.md + VIDEO_SCRIPT.md (local, NOT committed)
 
@@ -82,3 +82,9 @@ Resume protocol after a context reset: read this file top to bottom, then
   Host: zenrai.me through a local proxy: headless Chromium, all 8 steps + 3 images load, only a
   favicon 404. So once the user removes the custom domain from adhiraj36.github.io, the URL
   https://adhiraj36.github.io/qnx8-self-healing-ipc-codelab/qnx8-self-healing-ipc/ works as is.
+- 23:45 — A3 control result arrived early (A's v2 3160d16; evidence docs/evidence/a3-*.txt on v2).
+  E (SIGSTOP + hog 12, SEND-blocked): timeout fires, stalled 50/s. F (no hog): same. REPLY-blocked on a
+  STOPPED server (flags 0 or FIXED_PRIORITY): released at 51-53 ms. D reproduced (worst 1973959 us).
+  => only "REPLY-blocked on a READY server starved by a hog" is not released. FIELD_NOTES note 1
+  rewritten with a 5-row control table + links to FaultLab v2 evidence (all 200). README Module 5's
+  D text is A's to update (A4), per agreement.

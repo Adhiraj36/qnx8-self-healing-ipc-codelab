@@ -8,7 +8,7 @@ Everything here was observed by us. Numbers and messages are copied from our run
 
 | # | Area | In one line | Kind |
 |---|---|---|---|
-| 1 | Kernel: `TimerTimeout` | A REPLY-blocked client of a READY but starved server wasn't released by its timeout | question |
+| 1 | Kernel: `TimerTimeout` | A client REPLY-blocked on a READY but starved server wasn't released by its timeout; every control case was | question |
 | 2 | Docs: `name_attach()` | Its default channel holds clients past their `TimerTimeout`, and the two facts live on different pages | docs |
 | 3 | Docs / API: HAM | `ham_action_notify_pulse()` pulses arrive at priority 253, and the receiver inherits it | docs, API |
 | 4 | Tools: `mkqnximage` | The default ARM64 machine `virt-4.2` no longer exists in QEMU 11 | tools |
@@ -18,7 +18,7 @@ Everything here was observed by us. Numbers and messages are copied from our run
 
 ---
 
-## 1. `TimerTimeout()` didn't release a REPLY-blocked client of a READY but starved server
+## 1. `TimerTimeout()` didn't release a client REPLY-blocked on a READY but starved server
 
 **Symptom.** In Module 5, experiment D, the sensor (`SCHED_FIFO` 15) sends to the controller with a 10 ms `TimerTimeout(_NTO_TIMEOUT_SEND | _NTO_TIMEOUT_REPLY)`. The controller's channel is fixed-priority, so it stays at 10, and a CPU hog at `SCHED_FIFO` 12 holds both CPUs for 2 s. We expected the sensor's timeouts to fire every period. Instead its sample came back **1.98 s** after its release, when the hog ended:
 
@@ -35,14 +35,25 @@ A `pidin` taken at t = 1.5 s from priority 40 shows the state:
 
 A second full run on 14 December reproduced it exactly: worst response 1968 ms, and the same `pidin` picture, `sensor 15f REPLY` on `controller 10r READY` ([runs/2026-12-14-2044/step4-chaos-verification.log](runs/2026-12-14-2044/step4-chaos-verification.log)). In a separate test that logged every `MsgSend()` with a 15 ms timeout, every send to a *frozen* (`SIGSTOP`) controller timed out after 15–20 ms, while a single send to the *starved* one took 994 ms.
 
-**What we ruled out.**
-- The controller's channel does **not** have `_NTO_CHF_UNBLOCK`. `attach()` in `step2-realtime-pipeline/pipeline.h` creates it with `ChannelCreate(_NTO_CHF_FIXED_PRIORITY)` and no other flags. So the note on the `TimerTimeout()` page ("`MsgSend*()` doesn't unblock if the server ... has specified `_NTO_CHF_UNBLOCK`") shouldn't apply.
-- The sensor isn't starved: it runs at 15, above the hog's 12.
-- Timer expiry in general isn't starved: in experiment C (same hog, inheritance on), the sensor's absolute `clock_nanosleep()` wake-ups kept firing every 20 ms.
+**Control runs.** We re-ran it on FaultLab's QNX 8.0 VM (same QEMU and SDP setup) with the codelab's own binaries and the same 10 ms timeout ([script](https://github.com/Adhiraj36/faultlab/blob/v2/docs/evidence/a3-experiment-d-control.sh), [output](https://github.com/Adhiraj36/faultlab/blob/v2/docs/evidence/a3-experiment-d-control.txt)), plus FaultLab's hostage fault with a 50 ms timeout:
 
-**Control test.** *Pending: Session A is running it tonight (the same hog at 12 while the controller is `SIGSTOP`ped, so the sensor is SEND-blocked rather than REPLY-blocked). This paragraph will be replaced with its numbers, or removed if it doesn't run.*
+| Case | Sensor's state | Released by its timeout? |
+|---|---|---|
+| D: hog at 12, controller `-F` (READY, starved) | REPLY-blocked | **no**: `late 48`, worst 1973959 us, freed when the hog ended and the controller replied |
+| E: hog at 12, controller `SIGSTOP`ped | SEND-blocked | yes: `stalled 50` in each hog second, `late 0` |
+| F: no hog, controller `SIGSTOP`ped | SEND-blocked | yes: `stalled 50` per second |
+| Controller frozen *while holding* the message, channel flags 0 | REPLY-blocked | yes: after 51–53 ms ([output](https://github.com/Adhiraj36/faultlab/blob/v2/docs/evidence/a3-hostage-plain-channel.txt)) |
+| Same, channel `_NTO_CHF_FIXED_PRIORITY` | REPLY-blocked | yes: after 51–52 ms ([output](https://github.com/Adhiraj36/faultlab/blob/v2/docs/evidence/a3-hostage-fixed-channel.txt)) |
 
-**Cause.** We don't know. It could be expected behaviour that we haven't found in the docs, or something specific to TCG or the instrumented kernel. We haven't captured a kernel trace yet.
+**What that rules out.**
+- The timer itself: under the same hog at 12, the timeout fires and frees a SEND-blocked client every period (E).
+- REPLY-blocked in general: a client REPLY-blocked on a *stopped* server is released at its timeout, with or without `_NTO_CHF_FIXED_PRIORITY`.
+- `_NTO_CHF_UNBLOCK`: the controller's channel doesn't have it. `attach()` in `step2-realtime-pipeline/pipeline.h` creates it with `ChannelCreate(_NTO_CHF_FIXED_PRIORITY)` and no other flags, so the `_NTO_CHF_UNBLOCK` note on the `TimerTimeout()` page shouldn't apply.
+- A starved sensor: it runs at 15, above the hog's 12.
+
+So the observed rule, on QNX 8.0 in QEMU TCG, is narrow: the timeout did not free a client that was REPLY-blocked on a server that was **READY but kept off the CPU** by higher-priority work. The client was freed only when the server ran and replied.
+
+**Cause.** We don't know the mechanism. It could be intended (for example, if releasing the client needs the server's side to run), or specific to TCG or the instrumented kernel. We haven't captured a kernel trace.
 
 **Repro.** `QNX_DOCKER=qnx-sdp ./step4-chaos-verification/verify.sh` (Module 5), experiment D. The pieces: `step2-realtime-pipeline/sensor.c` (the timed `MsgSend()`), `controller.c -F` (fixed-priority channel), `step4-chaos-verification/chaos.c` (`chaos hog 12`: one `SCHED_FIFO` 12 busy loop per CPU).
 
