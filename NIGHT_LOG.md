@@ -12,7 +12,7 @@ Resume protocol after a context reset: read this file top to bottom, then
 
 - [x] B1 hygiene (clone URL, FaultLab links, top block) — 9dbfd1e; hosted link pending B3
 - [x] B2 tools/to_claat.py -> codelab/qnx8-self-healing-ipc.md, Mermaid PNGs, claat render clean — 90cbbf7
-- [~] B3 GitHub Pages + homepage + topics — Pages built and VERIFIED on GitHub's servers (23:40); topics added; public URL blocked by the account-level zenrai.me redirect (see 23:17); homepage not set yet
+- [~] B3 GitHub Pages + homepage + topics — Pages built and VERIFIED on GitHub's servers (23:30); topics added; public URL blocked by the account-level zenrai.me redirect (see 23:17); homepage not set yet
 - [x] B4 upstream PR to qnx/codelabs — https://github.com/qnx/codelabs/pull/158 (fork Adhiraj36/codelabs, branch qnx8-self-healing-ipc)
 - [ ] B5 Module 6 pickup (check every ~45 min; ship without it at 06:30)
 - [~] B6 FIELD_NOTES.md — 053cf9d; Experiment D control result PENDING (A3, ~03:30 in ~/faultlab/NIGHT_LOG.md)
@@ -73,12 +73,12 @@ Resume protocol after a context reset: read this file top to bottom, then
   frames, the skill end to end. Live test for A (in mcp/TESTING.md):
   `cd ~/faultlab-mcp/mcp && FAULTLAB_PORT=9090 FAULTLAB_REPO=$HOME/faultlab .venv/bin/python tests/live_check.py --out /tmp/mcp-live.json`
   NOTE: feat/mcp branches from a3c3f61 (not A's latest v2): rebase/merge onto v2 before any PR.
-- 23:35 — B8 drafts written (DEVPOST.md, VIDEO_SCRIPT.md; local, in .git/info/exclude). Official
+- 23:29 — B8 drafts written (DEVPOST.md, VIDEO_SCRIPT.md; local, in .git/info/exclude). Official
   rules (qnx.devpost.com): categories Robotics & Medical / Automotive & Mobility / Low-level Software /
   Developer Tooling & Host Tools / Open-Source Contribution & Ports; FaultLab -> Developer Tooling &
   Host Tools. Criteria: Technological Implementation, Design, Potential Impact, Innovation & AI
   Creativity. Video < 3 min, public YouTube. Judges include John Hanam (DevRel), Cris Sinnott.
-- 23:40 — B3: verified the Pages deployment itself by fetching from GitHub's Pages IP with
+- 23:30 — B3: verified the Pages deployment itself by fetching from GitHub's Pages IP with
   Host: zenrai.me through a local proxy: headless Chromium, all 8 steps + 3 images load, only a
   favicon 404. So once the user removes the custom domain from adhiraj36.github.io, the URL
   https://adhiraj36.github.io/qnx8-self-healing-ipc-codelab/qnx8-self-healing-ipc/ works as is.
