@@ -3,6 +3,7 @@
 | | |
 |---|---|
 | **Codelab** | **[Open the hosted codelab](https://adhiraj36.github.io/qnx8-self-healing-ipc-codelab/qnx8-self-healing-ipc/)** · Submitted to the official QNX codelabs: [qnx/codelabs#158](https://github.com/qnx/codelabs/pull/158) |
+| **Demo video** | [FaultLab and this codelab in under 3 minutes, on YouTube](https://youtu.be/xodegQd_33k) |
 | **Time** | about 2¼ h with the SDP already installed; up to 3¾ h the first time (most of it the 3.6 GB SDP download) |
 | **Level** | intermediate: you know C and a Unix shell; no QNX experience needed |
 | **You'll build** | a 50 Hz real-time sensor → controller → actuator pipeline on QNX 8.0 in QEMU that QNX HAM restarts in ~12 ms when it crashes, plus a chaos tool that proves priority inheritance by breaking it |
